@@ -1,0 +1,242 @@
+Файл 1: activity_main.xml
+
+Путь: G:\maul ad\androidPrj\videoPlayer\app\src\main\res\layout\activity_main.xml
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout 
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <TextView
+        android:id="@+id/tvFileName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:padding="8dp"
+        android:textSize="14sp"
+        android:textColor="@android:color/white"
+        android:maxLines="1"
+        android:ellipsize="end"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <VideoView
+        android:id="@+id/videoView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toBottomOf="@id/tvFileName"
+        app:layout_constraintBottom_toTopOf="@+id/controlPanel"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <LinearLayout
+        android:id="@+id/controlPanel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:background="@color/control_background"
+        android:padding="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageButton
+            android:id="@+id/btnSelectFile"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:src="@drawable/ic_file_open"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/select_video"
+            android:layout_marginHorizontal="8dp" />
+
+        <ImageButton
+            android:id="@+id/btnPlay"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:src="@drawable/ic_play"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@android:string/ok"
+            android:layout_marginHorizontal="8dp" />
+
+        <ImageButton
+            android:id="@+id/btnPause"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:src="@drawable/ic_pause"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@android:string/cancel"
+            android:layout_marginHorizontal="8dp" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+```
+
+Файл 2: MainActivity.kt
+
+Путь: G:\maul ad\androidPrj\videoPlayer\app\src\main\java\com\example\videoplayer\MainActivity.kt
+
+```kotlin
+package com.example.videoplayer
+
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import com.example.videoplayer.databinding.ActivityMainBinding
+
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityMainBinding
+    private lateinit var playerManager: VideoPlayerManager
+
+    private val requestPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { isGranted ->
+        if (isGranted) {
+            openFilePicker()
+        } else {
+            Toast.makeText(this, "Permission denied", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private val filePickerLauncher = registerForActivityResult(
+        ActivityResultContracts.GetContent()
+    ) { uri: Uri? ->
+        uri?.let {
+            playerManager.selectVideo(it)
+            binding.videoView.setVideoURI(it)
+            updateFileName(it)
+        }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        playerManager = VideoPlayerManager(this)
+
+        setupObservers()
+        setupClickListeners()
+    }
+
+    private fun setupObservers() {
+        playerManager.controlsState.observe(this) { controlsState ->
+            binding.btnPlay.isEnabled = controlsState.isPlayEnabled
+            binding.btnPause.isEnabled = controlsState.isPauseEnabled
+        }
+    }
+
+    private fun setupClickListeners() {
+        binding.btnSelectFile.setOnClickListener {
+            checkPermissionAndOpenPicker()
+        }
+
+        binding.btnPlay.setOnClickListener {
+            playerManager.playVideo()
+            binding.videoView.start()
+        }
+
+        binding.btnPause.setOnClickListener {
+            playerManager.pauseVideo()
+            binding.videoView.pause()
+        }
+    }
+
+    private fun updateFileName(uri: Uri) {
+        try {
+            val fileName = getFileNameFromUri(uri)
+            binding.tvFileName.text = fileName
+        } catch (e: Exception) {
+            binding.tvFileName.text = "Selected video"
+        }
+    }
+
+    private fun getFileNameFromUri(uri: Uri): String {
+        return when (uri.scheme) {
+            "content" -> {
+                val cursor = contentResolver.query(uri, null, null, null, null)
+                cursor?.use {
+                    if (it.moveToFirst()) {
+                        val displayNameIndex = it.getColumnIndex("_display_name")
+                        if (displayNameIndex != -1) {
+                            return it.getString(displayNameIndex)
+                        }
+                    }
+                }
+                uri.lastPathSegment ?: "Unknown"
+            }
+            "file" -> {
+                uri.lastPathSegment ?: "Unknown"
+            }
+            else -> uri.toString().substringAfterLast('/')
+        }
+    }
+
+    private fun checkPermissionAndOpenPicker() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            val permission = android.Manifest.permission.READ_EXTERNAL_STORAGE
+            
+            when {
+                ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED -> {
+                    openFilePicker()
+                }
+                shouldShowRequestPermissionRationale(permission) -> {
+                    showPermissionRationaleDialog(permission)
+                }
+                else -> {
+                    requestPermissionLauncher.launch(permission)
+                }
+            }
+        } else {
+            openFilePicker()
+        }
+    }
+
+    private fun openFilePicker() {
+        filePickerLauncher.launch("video/*")
+    }
+
+    private fun showPermissionRationaleDialog(permission: String) {
+        AlertDialog.Builder(this)
+            .setTitle("Permission Required")
+            .setMessage("Storage permission is required to select video files")
+            .setPositiveButton("OK") { _, _ ->
+                requestPermissionLauncher.launch(permission)
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        if (binding.videoView.isPlaying) {
+            binding.videoView.pause()
+        }
+    }
+}
+```
+
+Что изменено:
+
+1. activity_main.xml:
+   · Добавлен TextView tvFileName сверху для отображения имени файла
+   · Настроены constraints: TextView сверху, VideoView под ним
+2. MainActivity.kt:
+   · Добавлен VideoPlayerManager обратно
+   · Добавлен метод updateFileName(uri) для получения и отображения имени файла
+   · Добавлен метод getFileNameFromUri(uri) для извлечения имени файла из Uri
+   · Добавлен observer для controlsState
+   · Кнопки Play/Pause теперь работают через VideoPlayerManager и управляют VideoView

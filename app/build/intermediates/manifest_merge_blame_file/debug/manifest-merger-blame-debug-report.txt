@@ -1,0 +1,80 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.example.videoplayer"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="16"
+8-->G:\maul ad\androidPrj\videoPlayer\app\src\main\AndroidManifest.xml
+9        android:targetSdkVersion="33" />
+9-->G:\maul ad\androidPrj\videoPlayer\app\src\main\AndroidManifest.xml
+10
+11    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+11-->G:\maul ad\androidPrj\videoPlayer\app\src\main\AndroidManifest.xml:5:5-80
+11-->G:\maul ad\androidPrj\videoPlayer\app\src\main\AndroidManifest.xml:5:22-77
+12
+13    <permission
+13-->[androidx.core:core:1.9.0] C:\Users\admin\.gradle\caches\transforms-3\8bbbbc9b60db9ee8db8521071b38f69e\transformed\core-1.9.0\AndroidManifest.xml:22:5-24:47
+14        android:name="com.example.videoplayer.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+14-->[androidx.core:core:1.9.0] C:\Users\admin\.gradle\caches\transforms-3\8bbbbc9b60db9ee8db8521071b38f69e\transformed\core-1.9.0\AndroidManifest.xml:23:9-81
+15        android:protectionLevel="signature" />
+15-->[androidx.core:core:1.9.0] C:\Users\admin\.gradle\caches\transforms-3\8bbbbc9b60db9ee8db8521071b38f69e\transformed\core-1.9.0\AndroidManifest.xml:24:9-44
+16
+17    <uses-permission android:name="com.example.videoplayer.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+17-->[androidx.core:core:1.9.0] C:\Users\admin\.gradle\caches\transforms-3\8bbbbc9b60db9ee8db8521071b38f69e\transformed\core-1.9.0\AndroidManifest.xml:26:5-97
+17-->[androidx.core:core:1.9.0] C:\Users\admin\.gradle\caches\transforms-3\8bbbbc9b60db9ee8db8521071b38f69e\transformed\core-1.9.0\AndroidManifest.xml:26:22-94
+18
+19    <application
+19-->G:\maul ad\androidPrj\videoPlayer\app\src\main\AndroidManifest.xml:7:5-21:19
+20        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+20-->[androidx.core:core:1.9.0] C:\Users\admin\.gradle\caches\transforms-3\8bbbbc9b60db9ee8db8521071b38f69e\transformed\core-1.9.0\AndroidManifest.xml:28:18-86
+21        android:debuggable="true"
+22        android:label="@string/app_name"
+22-->G:\maul ad\androidPrj\videoPlayer\app\src\main\AndroidManifest.xml:8:9-41
+23        android:theme="@style/Theme.VideoPlayer" >
+23-->G:\maul ad\androidPrj\videoPlayer\app\src\main\AndroidManifest.xml:9:9-49
+24        <activity
+24-->G:\maul ad\androidPrj\videoPlayer\app\src\main\AndroidManifest.xml:12:9-20:20
+25            android:name="com.example.videoplayer.MainActivity"
+25-->G:\maul ad\androidPrj\videoPlayer\app\src\main\AndroidManifest.xml:13:13-40
+26            android:configChanges="orientation|screenSize|keyboardHidden"
+26-->G:\maul ad\androidPrj\videoPlayer\app\src\main\AndroidManifest.xml:15:13-74
+27            android:exported="true" >
+27-->G:\maul ad\androidPrj\videoPlayer\app\src\main\AndroidManifest.xml:14:13-36
+28            <intent-filter>
+28-->G:\maul ad\androidPrj\videoPlayer\app\src\main\AndroidManifest.xml:16:13-19:29
+29                <action android:name="android.intent.action.MAIN" />
+29-->G:\maul ad\androidPrj\videoPlayer\app\src\main\AndroidManifest.xml:17:17-69
+29-->G:\maul ad\androidPrj\videoPlayer\app\src\main\AndroidManifest.xml:17:25-66
+30
+31                <category android:name="android.intent.category.LAUNCHER" />
+31-->G:\maul ad\androidPrj\videoPlayer\app\src\main\AndroidManifest.xml:18:17-77
+31-->G:\maul ad\androidPrj\videoPlayer\app\src\main\AndroidManifest.xml:18:27-74
+32            </intent-filter>
+33        </activity>
+34
+35        <provider
+35-->[androidx.emoji2:emoji2:1.2.0] C:\Users\admin\.gradle\caches\transforms-3\00c7abd70991e1012a069d8e57d2f8db\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:24:9-32:20
+36            android:name="androidx.startup.InitializationProvider"
+36-->[androidx.emoji2:emoji2:1.2.0] C:\Users\admin\.gradle\caches\transforms-3\00c7abd70991e1012a069d8e57d2f8db\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:25:13-67
+37            android:authorities="com.example.videoplayer.androidx-startup"
+37-->[androidx.emoji2:emoji2:1.2.0] C:\Users\admin\.gradle\caches\transforms-3\00c7abd70991e1012a069d8e57d2f8db\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:26:13-68
+38            android:exported="false" >
+38-->[androidx.emoji2:emoji2:1.2.0] C:\Users\admin\.gradle\caches\transforms-3\00c7abd70991e1012a069d8e57d2f8db\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:27:13-37
+39            <meta-data
+39-->[androidx.emoji2:emoji2:1.2.0] C:\Users\admin\.gradle\caches\transforms-3\00c7abd70991e1012a069d8e57d2f8db\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:29:13-31:52
+40                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+40-->[androidx.emoji2:emoji2:1.2.0] C:\Users\admin\.gradle\caches\transforms-3\00c7abd70991e1012a069d8e57d2f8db\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:30:17-75
+41                android:value="androidx.startup" />
+41-->[androidx.emoji2:emoji2:1.2.0] C:\Users\admin\.gradle\caches\transforms-3\00c7abd70991e1012a069d8e57d2f8db\transformed\jetified-emoji2-1.2.0\AndroidManifest.xml:31:17-49
+42            <meta-data
+42-->[androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\admin\.gradle\caches\transforms-3\19f35cc79856decb3c70eab7100d7c2d\transformed\jetified-lifecycle-process-2.4.1\AndroidManifest.xml:31:13-33:52
+43                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+43-->[androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\admin\.gradle\caches\transforms-3\19f35cc79856decb3c70eab7100d7c2d\transformed\jetified-lifecycle-process-2.4.1\AndroidManifest.xml:32:17-78
+44                android:value="androidx.startup" />
+44-->[androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\admin\.gradle\caches\transforms-3\19f35cc79856decb3c70eab7100d7c2d\transformed\jetified-lifecycle-process-2.4.1\AndroidManifest.xml:33:17-49
+45        </provider>
+46    </application>
+47
+48</manifest>
